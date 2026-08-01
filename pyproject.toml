@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "famulus-linkedin"
+version = "0.1.0"
+description = "LinkedIn posting plugin for famulus (official Share on LinkedIn API, gated)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Eduardo Elias Saleh" }]
+dependencies = [
+    "famulus>=0.1,<1",
+    "httpx>=0.27,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/eduelias/famulus-linkedin"
+
+[project.entry-points."famulus.plugins"]
+linkedin = "famulus_linkedin:LinkedInPlugin"
+
+[project.scripts]
+famulus-linkedin-auth = "famulus_linkedin.auth:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/famulus_linkedin"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["RUF012", "BLE001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
