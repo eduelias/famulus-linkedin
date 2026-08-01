@@ -13,7 +13,8 @@ and waits for YES.
 ## Install
 
 ```bash
-pip install famulus-linkedin
+# not on PyPI yet — install from git, alongside famulus
+pip install "git+https://github.com/eduelias/famulus-linkedin"
 ```
 
 ## Authorize (one-time, re-run every ~60 days)
